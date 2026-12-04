@@ -2,7 +2,8 @@
  * !Algorithm in C++
  *
  * * Algorithms are used to solve problems by sorting, searching, and manipulating data structures.
- * Another important feature of iterators is that they are used with different algorithm functions, such as sort() and find() (found in the <algorithm> library), to sort and search for elements in a data structure.
+ * Another important feature of iterators is that they are used with different algorithm functions,
+ * such as sort() and find() (found in the <algorithm> library), to sort and search for elements in a data structure.
  *
  *
  */

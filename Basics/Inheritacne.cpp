@@ -35,6 +35,7 @@ class Car : public Vehicle
 {
 public:
     std::string model = "Mustang";
+
 };
 
 int main()

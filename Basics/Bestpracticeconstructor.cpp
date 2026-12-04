@@ -11,8 +11,7 @@
 #include <iostream>
 #include <string>
 
-class Employee
-{
+class Employee {
 private:
     std::string m_name;
     std::string m_companyName;
@@ -21,7 +20,8 @@ private:
 public:
     // Constructor
     Employee(const std::string &name, const std::string &companyName, int age)
-        : m_name(name), m_companyName(companyName), m_age(age) {}
+        : m_name(name), m_companyName(companyName), m_age(age) {
+    }
 
     // Getter methods
     std::string getName() const { return m_name; }
@@ -34,8 +34,7 @@ public:
     void setAge(int age) { m_age = age; }
 };
 
-int main()
-{
+int main() {
     // Create an Employee object
     Employee emp("John Doe", "Tech Corp", 30);
 

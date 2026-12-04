@@ -16,12 +16,14 @@
  * When the individual objects are created, they inherit all the variables and functions from the class.
  *
  */
-
+#include <iostream>
+#include <string>
+#include <stdlib.h>
 class MyClass
 {
 public:
     int myNum;
-    string myString;
+    std::string myString;
 };
 
 /**
