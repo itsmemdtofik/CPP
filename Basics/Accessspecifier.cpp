@@ -5,7 +5,7 @@
  *
  ** public - members are accessible from outside the clas
  ** private - members cannot be accessed (or viewed) from outside the clas
- ** protected - members cannot be accessed from outside the class, however, they can be accessed in inherited classes.
+ ** protected - members cannot be accessed from outside the class, however, they can be accessed in inherited classes(in the child class).
  */
 
 #include <iostream>

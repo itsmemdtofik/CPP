@@ -16,7 +16,6 @@
  * When the individual objects are created, they inherit all the variables and functions from the class.
  *
  */
-#include <iostream>
 #include <string>
 #include <stdlib.h>
 class MyClass

@@ -9,7 +9,6 @@
  */
 
 #include <iostream>
-#include <string>
 using namespace std;
 
 /**
@@ -68,3 +67,11 @@ int main()
 
     return 0;
 }
+
+
+/*
+
+Function Overloading ka matlab hai ek hi scope (ya ek hi Class) ke andar ek hi naam ke multiple functions banana, jinka kaam toh milta-julta hota hai, par unke parameters (arguments) alag-alag hote hain.
+Iska sabse bada fayda yeh hai ki aapko ek hi tarah ke kaam ke liye alag-alag function names yaad nahi rakhne padte—compiler aapke pass kiye gaye inputs dekhkar khud sahi function chala deta hai!
+
+*/

@@ -1,5 +1,5 @@
 /**
- * ! Inheritance in C++ (A way to inherit attributes and methods from one class to another)
+ * !Inheritance in C++ (A way to inherit attributes and methods from one class to another)
  *
  * In C++, it is possible to inherit attributes and methods from one class to another. We group the "inheritance concept" into two categories:
  * derived class (child) - the class that inherits from another class

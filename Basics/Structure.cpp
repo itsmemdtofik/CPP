@@ -25,6 +25,25 @@ struct
     string myName;
 } struct1, struct2, struct3;
 
+struct BadLayout {
+    char a;   // 1 byte + 3 bytes padding
+    int b;    // 4 bytes
+    char c;   // 1 byte + 3 bytes padding
+};            // Total sizeof(BadLayout) = 12 bytes!
+
+struct GoodLayout {
+    int b;    // 4 bytes
+    char a;   // 1 byte
+    char c;   // 1 byte + 2 bytes padding
+};            // Total sizeof(GoodLayout) = 8 bytes!
+
+/**
+ * System Rule: Always order struct members from largest data type to smallest 
+ * (double → int → short → char) to minimize wasted RAM and improve CPU cache efficiency.
+ * Empty Struct Size: In C++, an empty struct Empty {}; has a size of 1 byte (so two distinct objects never share the exact same memory address), 
+ * whereas in C an empty struct is a syntax error (or 0 bytes in GCC extensions).
+ */
+
 int main()
 {
     myStructure.myNumber = 1;

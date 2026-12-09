@@ -16,6 +16,7 @@ getline()
 */
 
 #include<iostream>
+#include <string>
 using namespace std;
 
 int main(){
@@ -34,6 +35,36 @@ int main(){
     //Tip: You might see some C++ programs that use the size() function to get the length of a string. 
     //This is just an alias of length(). It is completely up to you if you want to use length() or size():
     cout << "\n The size of the string using size() is : " << fullName.size();
+
+    printf("\n");
+
+    /** String Banane k Tarike*/
+    string s1 = "Hello"; //Direct Initialization
+    string s2("World"); // Constructor style
+    string s3(5, 'A'); // "AAAAA" (5 Baar A)
+
+    //Input lena (Space ka saath poori line)
+    string fulllineinput;
+    getline(cin, fulllineinput);
+    cout << fulllineinput;
+
+    string s = "Hello";
+
+    // 1. Jodna (Concatenation / Append)
+    s += " World";              // "Hello World"
+    s.append("!!!");            // "Hello World!!!"
+    s.push_back('?');           // End mein ek char add: "Hello World!!!?"
+    s.pop_back();               // End se ek char hataya: "Hello World!!!"
+
+    // 2. Beech mein daalna (Insert) -> s.insert(index, string)
+    s.insert(5, " C++");        // "Hello C++ World!!!"
+
+    // 3. Hatana (Erase) -> s.erase(start_index, length)
+    s.erase(5, 4);              // Index 5 se 4 chars hataye -> "Hello World!!!"
+
+    // 4. Badalna (Replace) -> s.replace(start_index, length, new_str)
+    s.replace(6, 5, "India");   // "Hello India!!!"
+
     return 0;
 }
 

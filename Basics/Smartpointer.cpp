@@ -39,11 +39,9 @@ We have 3 main types:
 3. weak_ptr     → observer (no ownership)
 */
 
-
 #include <iostream>
 #include <memory>
 using namespace std;
-
 
 /*
 ===========================================================
@@ -61,8 +59,8 @@ You have one chocolate 🍫
 That is UNIQUE POINTER
 */
 
-
-void uniquePointerDemo() {
+void uniquePointerDemo()
+{
     // Create unique pointer
     unique_ptr<int> p1 = make_unique<int>(10);
 
@@ -76,7 +74,6 @@ void uniquePointerDemo() {
 
     cout << "Value from p1: " << *p1 << endl;
 
-
     /*
     ❌ NOT ALLOWED (copy)
     unique_ptr<int> p2 = p1;
@@ -85,12 +82,11 @@ void uniquePointerDemo() {
     Because two people cannot own same chocolate
     */
 
-
     /*
     ✅ ALLOWED: TRANSFER OWNERSHIP
     */
 
-    unique_ptr<int> p2 = move(p1);
+    unique_ptr<int> p2 = std::move(p1);
 
     /*
     Now:
@@ -101,9 +97,12 @@ void uniquePointerDemo() {
     After move, NEVER use p1
     */
 
-    if (p1 == nullptr) {
+    if (p1 == nullptr)
+    {
         cout << "p1 is now empty after move" << endl;
-    } else {
+    }
+    else
+    {
         cout << "P1 is still holding the memory." << endl;
     }
 
@@ -114,7 +113,6 @@ void uniquePointerDemo() {
     → memory automatically deleted
     */
 }
-
 
 /*
 ===========================================================
@@ -131,8 +129,8 @@ You and your friends share a pizza 🍕
 This is SHARED POINTER
 */
 
-
-void sharedPointerDemo() {
+void sharedPointerDemo()
+{
     shared_ptr<int> p1 = make_shared<int>(20);
 
     /*
@@ -153,7 +151,6 @@ void sharedPointerDemo() {
 
     cout << "Value: " << *p1 << endl;
     cout << "Owners count: " << p1.use_count() << endl;
-
 
     {
         shared_ptr<int> p3 = p1;
@@ -182,7 +179,6 @@ void sharedPointerDemo() {
     */
 }
 
-
 /*
 ===========================================================
 ⚠️ PROBLEM WITH SHARED POINTER (IMPORTANT)
@@ -201,7 +197,6 @@ This is called:
 CIRCULAR DEPENDENCY 😵
 */
 
-
 /*
 ===========================================================
 3️⃣ WEAK POINTER (JUST OBSERVER)
@@ -218,8 +213,8 @@ You are just WATCHING 👀
 That is WEAK POINTER
 */
 
-
-void weakPointerDemo() {
+void weakPointerDemo()
+{
     shared_ptr<int> p1 = make_shared<int>(30);
 
     weak_ptr<int> wp = p1;
@@ -232,7 +227,6 @@ void weakPointerDemo() {
 
     cout << "Shared count: " << p1.use_count() << endl;
 
-
     /*
     weak_ptr cannot directly access value
 
@@ -240,7 +234,8 @@ void weakPointerDemo() {
     It does not own memory
     */
 
-    if (auto sp = wp.lock()) {
+    if (auto sp = wp.lock())
+    {
         /*
         lock() creates temporary shared_ptr
 
@@ -256,14 +251,14 @@ void weakPointerDemo() {
     */
 }
 
-
 /*
 ===========================================================
 MAIN FUNCTION
 ===========================================================
 */
 
-int main() {
+int main()
+{
     cout << "----- UNIQUE POINTER -----" << endl;
     uniquePointerDemo();
 
@@ -275,7 +270,6 @@ int main() {
 
     return 0;
 }
-
 
 /*
 ===========================================================
